@@ -290,6 +290,7 @@ nav.top{padding-left:max(clamp(16px,3vw,40px),env(safe-area-inset-left));padding
 .mmenu a{color:#fff;text-decoration:none;font:600 26px/1.2 var(--sans);padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .mmenu .mcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
 .mmenu .mcta a.login{color:#fff;opacity:.85;text-decoration:none;font-size:15px;border:0;padding:10px 4px}
+.mmenu .mcta a.btn{padding:11px 22px;font-size:15px;line-height:1.1;border:0;color:#14100c}
 .mmenu .mclose,.mmenu .mbrand{position:absolute;top:calc(18px + env(safe-area-inset-top));color:#fff}
 .mmenu .mclose{right:max(20px,env(safe-area-inset-right));background:none;border:0;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
 .mmenu .mbrand{left:max(20px,env(safe-area-inset-left))}.mmenu .mbrand img{height:28px;width:auto}
@@ -370,7 +371,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 }
 /* short landscape: keep the big "keepsake." word below the waitlist form */
 @media(orientation:landscape) and (max-height:520px){
- .mega{font-size:min(17vw,11vh)}
+ .mega{font-size:min(17vw,11vh);bottom:4px}
 }
 @media(orientation:landscape) and (max-height:520px) and (min-width:861px) and (max-width:1100px){
  .dr-txt{max-width:calc(100vw - clamp(14px,4vw,64px) - min(380px,88vw) - clamp(18px,5vw,76px) - 24px)}
