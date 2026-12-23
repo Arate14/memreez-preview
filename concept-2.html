@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Memreez · From camera roll to keepsake</title>
 <meta name="description" content="Memreez finds your best shots, makes them beautiful, and saves them for the people you love. Join early access.">
 <link rel="icon" href="assets/logo/a-album-corner-mark-light.svg">
@@ -278,6 +278,103 @@ html.rm #dim{display:none}
  .st-title{justify-content:flex-start;padding-top:118px}
 }
 
+
+/* ---------- landscape audit fixes (Dec 22) ---------- */
+nav.top{padding-left:max(clamp(16px,3vw,40px),env(safe-area-inset-left));padding-right:max(clamp(16px,3vw,40px),env(safe-area-inset-right))}
+@media(max-width:600px){nav.top{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}}
+.burger{cursor:pointer;padding:4px 2px}
+/* mobile menu */
+.mmenu{position:fixed;inset:0;z-index:80;background:rgba(18,13,9,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column;padding:calc(84px + env(safe-area-inset-top)) max(28px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(28px,env(safe-area-inset-left));overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.mmenu.open{opacity:1;visibility:visible}
+.mmenu nav{display:flex;flex-direction:column;gap:2px}
+.mmenu a{color:#fff;text-decoration:none;font:600 26px/1.2 var(--sans);padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mmenu .mcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.mmenu .mcta a.login{color:#fff;opacity:.85;text-decoration:none;font-size:15px;border:0;padding:10px 4px}
+.mmenu .mclose,.mmenu .mbrand{position:absolute;top:calc(18px + env(safe-area-inset-top));color:#fff}
+.mmenu .mclose{right:max(20px,env(safe-area-inset-right));background:none;border:0;font-size:30px;line-height:1;cursor:pointer;padding:4px 8px}
+.mmenu .mbrand{left:max(20px,env(safe-area-inset-left))}.mmenu .mbrand img{height:28px;width:auto}
+html.menu-open,html.menu-open body{overflow:hidden}
+@media(orientation:landscape) and (max-height:520px){
+ .mmenu{padding-top:calc(60px + env(safe-area-inset-top))}
+ .mmenu nav{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+ .mmenu a{font-size:20px;padding:9px 0}
+ .mmenu .mcta{margin-top:14px}
+ .mmenu .mclose,.mmenu .mbrand{top:calc(10px + env(safe-area-inset-top))}
+}
+@media(min-width:981px){.mmenu{display:none}}
+/* short landscape phones: compact header, step pill tucked into the empty middle of the header */
+@media(orientation:landscape) and (max-height:520px){
+ nav.top{padding-top:8px;padding-bottom:8px}
+ nav.top .lg{height:26px}
+ .nav-cta .btn{padding:8px 14px;font-size:13px}
+ .snd{padding:6px 10px}
+ .strip{top:8px;z-index:55;font-size:12.5px;gap:4px;padding:4px 5px}
+ .strip .lf{display:none}.strip .ls{display:inline}
+ .strip .st1{padding:3px 9px 3px 3px;gap:6px}
+ .strip .st1 b{width:20px;height:20px;font-size:11px}
+ .beat.top{top:64px}
+ .beat.ctr{top:56%}
+ .dr-txt{top:56%}
+ .dr-txt .giant{font-size:clamp(36px,5.6vw,60px)}
+ .dr-txt .sec-copy{margin-top:12px}
+ .seal{top:56%;padding:18px 22px 16px}
+ .seal .wax{width:48px;height:48px;margin:-40px auto 8px}.seal .wax img{width:26px}
+ .seal h3{font-size:26px;margin:6px 0 4px}
+ .seal .who{margin:10px auto 10px}.seal .thumbs{margin-bottom:10px}.seal .thumbs i{width:52px;height:52px}
+ .sr-ui{top:56%;padding:18px 24px}
+ .sr-ui h2{font-size:clamp(30px,4.4vw,44px)}
+ .sr-bar{margin-top:14px;padding:12px 18px}
+ .sr-res{margin-top:12px}
+ .st-title{justify-content:flex-start;padding-top:62px}
+ .st-title .sec-copy{margin-top:12px}
+ .cta-in{top:44%}
+ .cta-in h2{font-size:clamp(30px,4.6vw,44px)}
+ .cta-in p{margin:10px auto 14px}
+ .mega{font-size:min(17vw,30vh)}
+}
+@media(orientation:landscape) and (max-height:520px) and (max-width:760px){
+ .dr-txt{top:62px}
+ .st-title{padding-top:62px}
+}
+/* ---------- landscape audit round 2 (Dec 22) ---------- */
+/* step pill: numbers only, centered in the free middle of the compact header so it never covers Sound / Log In */
+@media(orientation:landscape) and (max-height:520px){
+ .strip .lf,.strip .ls{display:none}
+ .strip .st1{padding:3px;gap:0}
+ .strip>i{font-size:11px}
+ .cta-in{top:58%;width:min(760px,92vw)}
+ .cta-in h2{font-size:clamp(26px,4.2vw,38px)}
+ .cta-in p{margin:6px auto 8px}
+ .cta-in form{max-width:440px}
+ .cta-in small{margin-top:6px}
+}
+/* narrow landscape: keep the Drops copy clear of the cards on the right */
+@media(orientation:landscape) and (max-height:520px) and (max-width:860px){
+ .dr-cards{width:min(330px,42vw);gap:8px}
+ .dr-cards .dcard{padding:10px 14px;border-radius:14px}
+ .dr-cards .dcard h3{font-size:17px}
+ .dr-cards .dcard p{font-size:12.5px}
+ .dr-txt{max-width:calc(58vw - clamp(14px,4vw,64px) - clamp(18px,5vw,76px) - 16px);top:50%;transform:translateY(-50%)}
+ .dr-txt .giant{font-size:clamp(26px,5vw,38px)}
+ .dr-txt .sec-copy{font-size:13.5px;margin-top:8px}
+}
+/* narrow landscape: "Your site" copy sits above the rising browser preview */
+@media(orientation:landscape) and (max-height:520px) and (max-width:760px){
+ .st-title{padding-top:56px}
+ .st-title .giant{font-size:11vw}
+ .st-title .sec-copy{font-size:14px;margin-top:6px;line-height:1.4}
+}
+/* narrow landscape: keep the numbers-only pill in the gap between the logo and Sound */
+@media(orientation:landscape) and (max-height:520px) and (max-width:830px){
+ .strip{left:max(33%,calc(112px + env(safe-area-inset-left)))}
+}
+/* short landscape: keep the big "keepsake." word below the waitlist form */
+@media(orientation:landscape) and (max-height:520px){
+ .mega{font-size:min(17vw,11vh)}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:861px) and (max-width:1100px){
+ .dr-txt{max-width:calc(100vw - clamp(14px,4vw,64px) - min(380px,88vw) - clamp(18px,5vw,76px) - 24px)}
+}
 </style>
 </head>
 <body class="c2v5" id="top">
@@ -286,6 +383,12 @@ html.rm #dim{display:none}
   <ul><li><a href="#roll">Enhance</a></li><li><a href="#drops">Drops</a></li><li><a href="#search">Search</a></li><li><a href="#site">Your site</a></li><li><a href="#story">Story</a></li><li><a href="#pricing">Pricing</a></li><li><a href="c2-gallery.html">Example gallery</a></li></ul>
   <div class="nav-cta"><button class="snd" id="snd" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg><span class="lbl"><span class="off">Sound off</span><span class="on">Sound on</span></span></button><a class="login" href="https://www.memreez.com/login">Log In</a><a class="btn btn-coral" href="#download">Early access</a><button class="burger" aria-label="Menu">☰</button></div>
 </nav>
+<div class="mmenu" id="mmenu" aria-hidden="true" role="dialog" aria-label="Menu">
+ <a class="mbrand" href="#top"><img src="assets/logo/a-album-corner-lockup-notagline-dark.svg" alt="Memreez"></a>
+ <button class="mclose" type="button" aria-label="Close menu">&times;</button>
+ <nav aria-label="Site"><a href="#roll">Enhance</a><a href="#drops">Drops</a><a href="#search">Search</a><a href="#site">Your site</a><a href="#story">Story</a><a href="#pricing">Pricing</a><a href="c2-gallery.html">Example gallery</a></nav>
+ <div class="mcta"><a class="btn btn-coral" href="#download">Early access</a><a class="login" href="https://www.memreez.com/login">Log In</a></div>
+</div>
 <div class="strip" id="strip" aria-label="How Memreez works">
  <span class="st1" data-s="0"><b>1</b><span class="lf">Find the good ones</span><span class="ls">Find</span></span><i aria-hidden="true">→</i>
  <span class="st1" data-s="1"><b>2</b><span class="lf">Make them beautiful</span><span class="ls">Beautify</span></span><i aria-hidden="true">→</i>
@@ -704,6 +807,15 @@ window.__goU=u=>{const top=roll.offsetTop,h=roll.offsetHeight-H;scrollTo(0,top+h
 window.__goPin=(id,p)=>{const el=document.getElementById(id);scrollTo(0,el.offsetTop+(el.offsetHeight-H)*p);frame()};
 })();
 
+</script>
+<script>
+(()=>{const b=document.querySelector('nav.top .burger'),m=document.getElementById('mmenu');if(!b||!m)return;
+b.setAttribute('aria-controls','mmenu');b.setAttribute('aria-expanded','false');
+const set=o=>{m.classList.toggle('open',o);m.setAttribute('aria-hidden',o?'false':'true');b.setAttribute('aria-expanded',o?'true':'false');document.documentElement.classList.toggle('menu-open',o)};
+b.addEventListener('click',()=>set(!m.classList.contains('open')));
+m.addEventListener('click',e=>{if(e.target.closest('a')||e.target.closest('.mclose'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+})();
 </script>
 </body>
 </html>
